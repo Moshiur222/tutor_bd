@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+ {% load static %}
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TutorBD — Learn Without Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar" id="main-navbar">
+  <div class="nav-logo" onclick="navigate('home')">
+    <span class="nav-logo-dot"></span>
+    Tutor<span class="nav-logo-accent">BD</span>
+  </div>
+
+  <div class="nav-links" id="nav-links">
+    <button class="nav-link active" id="nl-home"   onclick="navigate('home')">Home</button>
+    <button class="nav-link" id="nl-videos"         onclick="navigate('home')">Videos</button>
+    <button class="nav-link" id="nl-tutors"         onclick="navigate('tutors')">Find Tutors</button>
+    <button class="nav-link" id="nl-subscribe"      onclick="navigate('subscribe')">Pricing</button>
+  </div>
+
+  <div class="nav-actions">
+    <div id="nav-auth-area"></div>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-nav-link" onclick="navigate('home');closeMobileMenu()">🏠 Home</button>
+  <button class="mobile-nav-link" onclick="navigate('tutors');closeMobileMenu()">👩‍🏫 Find Tutors</button>
+  <button class="mobile-nav-link" onclick="navigate('subscribe');closeMobileMenu()">⭐ Pricing</button>
+  <div class="divider"></div>
+  <div id="mobile-auth-area" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- Modal overlay -->
+<div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME / LANDING
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-eyebrow">
+      <span class="hero-live-dot"></span>
+      Bangladesh's Premier EdTech Platform
+    </div>
+    <h1>Learn Smarter with<br><span class="hero-accent">Expert Tutors</span></h1>
+    <p>Short video lessons & live tutor sessions — study Math, Science, English and more, at your own pace.</p>
+    <div class="hero-search">
+      <input id="hero-search" type="text" placeholder="Search videos, subjects or tutors…" onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button class="hero-search-btn" onclick="doSearch()">Search →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>1,400+</strong><span>Video Lessons</span></div>
+      <div class="hero-stat"><strong>420+</strong><span>Verified Tutors</span></div>
+      <div class="hero-stat"><strong>28K+</strong><span>Active Students</span></div>
+      <div class="hero-stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+    </div>
+  </section>
+
+  <!-- Video Feed -->
+  <section class="section" style="background:white;">
+    <div class="container">
+      <div class="flex-between mb-24" style="flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="section-title">Trending Lessons</div>
+          <p style="color:var(--muted);font-size:14px;margin:0;">Short, focused lessons from top educators</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="navigate('home')">View All →</button>
+      </div>
+
+      <!-- Category filter -->
+      <div class="cat-scroll mb-24" id="home-categories"></div>
+
+      <!-- Video grid -->
+      <div class="grid-auto" id="home-video-grid"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="background:var(--paper);">
+    <div class="container text-center">
+      <div class="section-title">Why Students Love TutorBD</div>
+      <p class="section-sub">Everything you need to excel in your studies</p>
+      <div class="grid-3" id="features-grid"></div>
+    </div>
+  </section>
+
+  <!-- Top Tutors -->
+  <section class="section" style="background:white;">
+    <div class="container">
+      <div class="flex-between mb-24" style="flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="section-title">Top Rated Tutors</div>
+          <p style="color:var(--muted);font-size:14px;margin:0;">Hand-picked, verified educators</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="navigate('tutors')">Find Tutors →</button>
+      </div>
+      <div class="grid-auto-lg" id="home-tutors-grid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--paper);">
+    <div class="container text-center">
+      <div class="section-title">What Our Students Say</div>
+      <p class="section-sub">Thousands of success stories across Bangladesh</p>
+      <div class="grid-3" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-sm" style="background:white;">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-glow"></div>
+        <h2>Ready to Transform Your Studies?</h2>
+        <p>Join 28,000+ students already learning on TutorBD. Start free, upgrade anytime.</p>
+        <div class="flex-center" style="gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" onclick="navigate('register')">Get Started Free</button>
+          <button class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,.3);" onclick="navigate('tutors')">Find a Tutor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:var(--ink);padding:48px 5% 32px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div class="grid-4" style="margin-bottom:36px;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:white;margin-bottom:10px;">TutorBD</div>
+          <p style="color:rgba(255,255,255,.45);font-size:13px;line-height:1.7;">Bangladesh's leading EdTech platform, connecting students with expert tutors.</p>
+        </div>
+        <div>
+          <div style="color:white;font-weight:600;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;">Platform</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;" onclick="navigate('home')">Video Lessons</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;" onclick="navigate('tutors')">Find Tutors</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;" onclick="navigate('subscribe')">Pricing</span>
+          </div>
+        </div>
+        <div>
+          <div style="color:white;font-weight:600;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;">Company</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;">About Us</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;">Careers</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;">Blog</span>
+          </div>
+        </div>
+        <div>
+          <div style="color:white;font-weight:600;font-size:13px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="color:rgba(255,255,255,.45);font-size:13px;">📧 hello@tutorbd.com</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;">📞 +880-1700-000000</span>
+            <span style="color:rgba(255,255,255,.45);font-size:13px;">📍 Dhaka, Bangladesh</span>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span style="color:rgba(255,255,255,.3);font-size:13px;">© 2026 TutorBD. All rights reserved.</span>
+        <div style="display:flex;gap:20px;">
+          <span style="color:rgba(255,255,255,.3);font-size:13px;cursor:pointer;">Privacy</span>
+          <span style="color:rgba(255,255,255,.3);font-size:13px;cursor:pointer;">Terms</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: LOGIN
+═══════════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-glow"></div>
+      <h2>Welcome back to TutorBD</h2>
+      <p>Sign in to continue your learning journey. Thousands of students are studying right now.</p>
+      <div class="auth-left-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🎬</div>
+          <div class="auth-feature-text">
+            <strong>1,400+ Video Lessons</strong>
+            <span>From HSC to university level</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">👩‍🏫</div>
+          <div class="auth-feature-text">
+            <strong>420+ Verified Tutors</strong>
+            <span>Online & offline sessions available</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">📱</div>
+          <div class="auth-feature-text">
+            <strong>Learn Anywhere</strong>
+            <span>Web & mobile app available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <div class="auth-title">Sign In</div>
+        <div class="auth-sub">Access your learning dashboard</div>
+        <div id="login-alert"></div>
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📧</span>
+              <input class="form-control" type="email" id="login-email" placeholder="your@email.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🔑</span>
+              <input class="form-control" type="password" id="login-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="login-btn" onclick="doLogin()">Sign In</button>
+        </div>
+        <div class="auth-footer-text">
+          Don't have an account? <span class="auth-link" onclick="navigate('register')">Create one free</span>
+        </div>
+        <div class="demo-hint">
+          <strong>Demo accounts (any password):</strong><br>
+          <span style="color:var(--teal);font-weight:600;">student@demo.com</span> — Student dashboard<br>
+          <span style="color:var(--indigo);font-weight:600;">tutor@demo.com</span> — Tutor dashboard<br>
+          <span style="color:var(--amber);font-weight:600;">admin@demo.com</span> — Admin panel
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: REGISTER
+═══════════════════════════════════════════ -->
+<div class="page" id="page-register">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-glow"></div>
+      <h2>Start Your Learning Journey</h2>
+      <p>Join over 28,000 students and tutors on Bangladesh's most trusted EdTech platform.</p>
+      <div class="auth-left-features" style="margin-top:32px;">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">✅</div>
+          <div class="auth-feature-text"><strong>Free to start</strong><span>No credit card required</span></div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🔒</div>
+          <div class="auth-feature-text"><strong>Secure & private</strong><span>Your data is always protected</span></div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🚀</div>
+          <div class="auth-feature-text"><strong>Instant access</strong><span>Start learning in minutes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <div class="auth-title">Create Account</div>
+        <div class="auth-sub">Join thousands of learners today</div>
+        <div id="register-alert"></div>
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label">I am a…</label>
+            <div class="role-tabs">
+              <button class="role-tab active" id="rt-student" onclick="selectRole('student')">🎓 Student</button>
+              <button class="role-tab" id="rt-tutor" onclick="selectRole('tutor')">👩‍🏫 Tutor</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input class="form-control" type="text" id="reg-name" placeholder="Your full name"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📧</span>
+              <input class="form-control" type="email" id="reg-email" placeholder="your@email.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🔑</span>
+              <input class="form-control" type="password" id="reg-pw" placeholder="At least 8 characters"/>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" onclick="doRegister()">Create Account — It's Free</button>
+        </div>
+        <div class="auth-footer-text">
+          Already have an account? <span class="auth-link" onclick="navigate('login')">Sign in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: TUTORS
+═══════════════════════════════════════════ -->
+<div class="page" id="page-tutors">
+  <div style="background:white;border-bottom:1px solid var(--border);padding:32px 5%;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <h2 style="margin-bottom:6px;">Find Your Tutor</h2>
+      <p style="color:var(--muted);">Browse from 420+ verified tutors across Bangladesh</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px;padding-bottom:60px;">
+    <div class="search-layout">
+      <!-- Filters sidebar -->
+      <div class="search-filters">
+        <div class="card filter-card">
+          <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:20px;">Filters</div>
+          <div class="filter-section">
+            <div class="filter-section-title">Subject</div>
+            <select class="form-control" id="f-subject">
+              <option value="">All Subjects</option>
+              <option>Math</option><option>Physics</option><option>Chemistry</option>
+              <option>Biology</option><option>English</option><option>Bangla</option>
+              <option>ICT</option><option>Economics</option><option>History</option>
+            </select>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title">Location</div>
+            <select class="form-control" id="f-location">
+              <option value="">All Locations</option>
+              <option>Dhaka</option><option>Chittagong</option><option>Sylhet</option>
+              <option>Rajshahi</option><option>Khulna</option><option>Rangpur</option>
+              <option>Barisal</option><option>Mymensingh</option>
+            </select>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title">Teaching Mode</div>
+            <select class="form-control" id="f-mode">
+              <option value="">Any Mode</option>
+              <option value="online">Online Only</option>
+              <option value="offline">In-Person Only</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title">Hourly Rate (৳)</div>
+            <div class="filter-range">
+              <input class="form-control" type="number" id="f-min" placeholder="Min"/>
+              <input class="form-control" type="number" id="f-max" placeholder="Max"/>
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title">Min Rating</div>
+            <select class="form-control" id="f-rating">
+              <option value="0">Any Rating</option>
+              <option value="4">4★ & above</option>
+              <option value="4.5">4.5★ & above</option>
+              <option value="5">5★ only</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block mt-8" onclick="applyTutorFilters()">Apply Filters</button>
+          <button class="btn btn-ghost btn-block mt-8" onclick="clearTutorFilters()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div>
+        <div class="flex-between mb-16" style="flex-wrap:wrap;gap:10px;">
+          <div id="tutor-result-count" style="font-size:14px;color:var(--muted);font-weight:500;"></div>
+          <select class="form-control" style="width:auto;font-size:14px;" onchange="sortTutors(this.value)">
+            <option value="rating">Sort: Top Rated</option>
+            <option value="price-asc">Sort: Price Low→High</option>
+            <option value="price-desc">Sort: Price High→Low</option>
+            <option value="exp">Sort: Most Experienced</option>
+          </select>
+        </div>
+        <div class="grid-auto-lg" id="tutor-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: BOOKING
+═══════════════════════════════════════════ -->
+<div class="page" id="page-booking">
+  <div style="background:white;border-bottom:1px solid var(--border);padding:24px 5%;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <button class="btn btn-ghost btn-sm mb-16" onclick="navigate('tutors')">← Back to Tutors</button>
+      <h2>Book a Session</h2>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px;padding-bottom:60px;">
+    <div class="booking-steps mb-32" id="booking-steps"></div>
+    <div class="booking-layout">
+      <div id="booking-form-area"></div>
+      <div class="card booking-summary-card" id="booking-sidebar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: SUBSCRIBE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-subscribe">
+  <section class="section" style="background:white;">
+    <div class="container text-center">
+      <div class="badge badge-teal mb-16" style="font-size:12px;">FLEXIBLE PLANS</div>
+      <h1 style="margin-bottom:12px;">Unlock Premium Learning</h1>
+      <p style="max-width:480px;margin:0 auto 48px;font-size:17px;">Get unlimited access to all premium video lessons and priority tutor booking.</p>
+
+      <div id="sub-active-banner" style="margin-bottom:32px;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;margin:0 auto 48px;">
+        <!-- Free -->
+        <div class="card plan-card text-center">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">৳0<span>/forever</span></div>
+          <div class="plan-desc">Perfect for getting started</div>
+          <ul class="plan-features" style="text-align:left;">
+            <li class="plan-feature">Access all free videos</li>
+            <li class="plan-feature">Browse tutor profiles</li>
+            <li class="plan-feature">1 booking per month</li>
+            <li class="plan-feature off">Premium video lessons</li>
+            <li class="plan-feature off">Unlimited bookings</li>
+            <li class="plan-feature off">Priority support</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" disabled>Current Free Plan</button>
+        </div>
+        <!-- Monthly -->
+        <div class="card plan-card featured text-center">
+          <div class="plan-badge badge-teal">MOST POPULAR</div>
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">৳299<span>/month</span></div>
+          <div class="plan-desc">Full access, cancel anytime</div>
+          <ul class="plan-features" style="text-align:left;">
+            <li class="plan-feature">All Free plan features</li>
+            <li class="plan-feature">All premium videos</li>
+            <li class="plan-feature">Unlimited bookings</li>
+            <li class="plan-feature">Priority support</li>
+            <li class="plan-feature">Download for offline</li>
+            <li class="plan-feature">Progress certificates</li>
+          </ul>
+          <button class="btn btn-primary btn-block" id="btn-monthly" onclick="activatePlan('monthly',299)">Get Monthly — ৳299</button>
+        </div>
+        <!-- Yearly -->
+        <div class="card plan-card text-center">
+          <div class="plan-badge badge-amber">SAVE 30%</div>
+          <div class="plan-name">Yearly</div>
+          <div class="plan-price">৳2,499<span>/year</span></div>
+          <div class="plan-desc">Best value — 2 months free</div>
+          <ul class="plan-features" style="text-align:left;">
+            <li class="plan-feature">All Monthly features</li>
+            <li class="plan-feature">Early content access</li>
+            <li class="plan-feature">1-on-1 mentor sessions</li>
+            <li class="plan-feature">Family account (3 users)</li>
+            <li class="plan-feature">Exam prep resources</li>
+            <li class="plan-feature">Shareable certificate</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" id="btn-yearly" onclick="activatePlan('yearly',2499)">Get Yearly — ৳2,499</button>
+        </div>
+      </div>
+
+      <!-- FAQs -->
+      <div style="max-width:600px;margin:0 auto;text-align:left;">
+        <h3 style="text-align:center;margin-bottom:24px;">Frequently Asked Questions</h3>
+        <div id="faq-list"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: STUDENT DASHBOARD
+═══════════════════════════════════════════ -->
+<div class="page" id="page-student-dash">
+  <div class="dash-layout">
+    <aside class="sidebar" id="student-sidebar"></aside>
+    <main class="dash-main" id="student-main"></main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: TUTOR DASHBOARD
+═══════════════════════════════════════════ -->
+<div class="page" id="page-tutor-dash">
+  <div class="dash-layout">
+    <aside class="sidebar" id="tutor-sidebar"></aside>
+    <main class="dash-main" id="tutor-main"></main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ADMIN PANEL
+═══════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="dash-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dash-main" id="admin-main"></main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+'use strict';
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+const APP = {
+  currentUser: null,
+  subscription: null,
+  regRole: 'student',
+  bookingTutor: null,
+  bookingStep: 1,
+  bookingData: {},
+  videoCategory: 'All',
+  tutors: [],
+  tutorsSorted: [],
+  studentTab: 'overview',
+  tutorTab: 'overview',
+  adminTab: 'overview',
+};
+
+/* ════════════════════════════════════════
+   MOCK DATA
+════════════════════════════════════════ */
+const DEMO_ACCOUNTS = [
+  { id:'u1', email:'student@demo.com', name:'Rahim Uddin Ahmed', role:'student', initials:'RA', color:'#0d9488' },
+  { id:'u2', email:'tutor@demo.com',   name:'Dr. Fatema Begum', role:'tutor',   initials:'FB', color:'#4f46e5' },
+  { id:'u3', email:'admin@demo.com',   name:'Admin Rahman',     role:'admin',   initials:'AR', color:'#d97706' },
+];
+
+const CATEGORIES = ['All','Math','Physics','Chemistry','Biology','English','Bangla','ICT','Economics','History'];
+
+const VIDEOS = [
+  { id:'v1',  title:'Quadratic Equations — Full HSC Guide', category:'Math',      duration:430, views:14200, likes:960,  premium:false, emoji:'📐', instructor:'Dr. Karim' },
+  { id:'v2',  title:"Newton's Laws of Motion Explained",    category:'Physics',   duration:560, views:11800, likes:780,  premium:false, emoji:'⚛️', instructor:'Prof. Hasan' },
+  { id:'v3',  title:'Organic Chemistry: Alkanes & Alkenes', category:'Chemistry', duration:690, views:8900,  likes:620,  premium:true,  emoji:'🧪', instructor:'Dr. Nusrat' },
+  { id:'v4',  title:'English Grammar: Tenses Masterclass',  category:'English',   duration:380, views:17400, likes:1320, premium:false, emoji:'📝', instructor:'Sophia Ali' },
+  { id:'v5',  title:'Cell Division — Mitosis & Meiosis',    category:'Biology',   duration:740, views:6800,  likes:450,  premium:true,  emoji:'🔬', instructor:'Dr. Reza' },
+  { id:'v6',  title:'Trigonometry From Zero to Hero',       category:'Math',      duration:880, views:9200,  likes:720,  premium:true,  emoji:'📏', instructor:'Prof. Islam' },
+  { id:'v7',  title:'Database Design for HSC ICT',          category:'ICT',       duration:490, views:5600,  likes:380,  premium:false, emoji:'💻', instructor:'Rafiq Alam' },
+  { id:'v8',  title:'Thermodynamics Core Concepts',         category:'Physics',   duration:620, views:7100,  likes:510,  premium:true,  emoji:'🌡️', instructor:'Prof. Hasan' },
+  { id:'v9',  title:'Bangla Literature: Tagore & Nazrul',   category:'Bangla',    duration:360, views:4400,  likes:310,  premium:false, emoji:'📚', instructor:'Lily Das' },
+  { id:'v10', title:'Liberation War 1971 — Full History',   category:'History',   duration:520, views:12100, likes:980,  premium:false, emoji:'🏛️', instructor:'Dr. Momen' },
+  { id:'v11', title:'Acid-Base Reactions & pH Scale',       category:'Chemistry', duration:450, views:6500,  likes:420,  premium:false, emoji:'⚗️', instructor:'Dr. Nusrat' },
+  { id:'v12', title:'Advanced Integration Techniques',      category:'Math',      duration:960, views:5300,  likes:410,  premium:true,  emoji:'∫',  instructor:'Prof. Islam' },
+];
+
+const TUTORS_DATA = [
+  { id:'t1', name:'Dr. Fatema Begum',    subjects:['Math','Physics'],        rate:600,  location:'Dhaka',     rating:4.9, reviews:128, online:true,  offline:false, exp:8,  initials:'FB', color:'#4f46e5', bio:'PhD from BUET. Specialized in HSC and university-level Math & Physics. 8+ years teaching experience.' },
+  { id:'t2', name:'Md. Karim Hossain',  subjects:['Chemistry','Biology'],   rate:450,  location:'Chittagong', rating:4.7, reviews:89,  online:true,  offline:true,  exp:6,  initials:'KH', color:'#0d9488', bio:'MSc Chemistry, CUET. Expert in SSC and HSC science subjects with practical lab guidance.' },
+  { id:'t3', name:'Nusrat Jahan',       subjects:['English','Bangla'],      rate:350,  location:'Dhaka',     rating:4.8, reviews:214, online:true,  offline:false, exp:5,  initials:'NJ', color:'#e11d48', bio:'MA English Literature, DU. Excellent track record with IELTS and HSC English preparation.' },
+  { id:'t4', name:'Prof. Anwar Hossain',subjects:['Physics','Math'],        rate:800,  location:'Rajshahi',  rating:5.0, reviews:43,  online:false, offline:true,  exp:15, initials:'AH', color:'#d97706', bio:'15 years as university professor. Specializes in advanced Physics for university admissions.' },
+  { id:'t5', name:'Sumaiya Akter',      subjects:['Biology','Chemistry'],   rate:400,  location:'Sylhet',    rating:4.6, reviews:67,  online:true,  offline:true,  exp:4,  initials:'SA', color:'#16a34a', bio:'BSc Biology, SUST. Makes complex biological concepts easy and fun for SSC students.' },
+  { id:'t6', name:'Irtiza Mahmud',      subjects:['ICT','Math'],            rate:500,  location:'Dhaka',     rating:4.5, reviews:31,  online:true,  offline:false, exp:3,  initials:'IM', color:'#0891b2', bio:'Software engineer turned educator. Teaches ICT and programming for HSC and beyond.' },
+  { id:'t7', name:'Dr. Rakhee Sharma',  subjects:['Economics','History'],   rate:380,  location:'Dhaka',     rating:4.7, reviews:55,  online:true,  offline:true,  exp:7,  initials:'RS', color:'#9333ea', bio:'PhD Economics, DU. Engaging teaching style with real-world case studies.' },
+  { id:'t8', name:'Abdul Bari',         subjects:['Math','ICT'],            rate:300,  location:'Rangpur',   rating:4.4, reviews:22,  online:true,  offline:false, exp:2,  initials:'AB', color:'#ea580c', bio:'Fresh educator with innovative digital teaching methods. Affordable rates for all students.' },
+];
+APP.tutors = [...TUTORS_DATA];
+APP.tutorsSorted = [...TUTORS_DATA];
+
+const STUDENT_BOOKINGS = [
+  { id:'b1', tutor:'Dr. Fatema Begum',   subject:'Math',      date:'2026-05-10', time:'10:00 AM', duration:1.5, amount:900,  status:'confirmed', mode:'online' },
+  { id:'b2', tutor:'Nusrat Jahan',       subject:'English',   date:'2026-04-28', time:'4:00 PM',  duration:1,   amount:350,  status:'completed', mode:'online' },
+  { id:'b3', tutor:'Md. Karim Hossain', subject:'Chemistry', date:'2026-04-15', time:'2:00 PM',  duration:2,   amount:900,  status:'completed', mode:'offline' },
+  { id:'b4', tutor:'Sumaiya Akter',     subject:'Biology',   date:'2026-05-18', time:'3:00 PM',  duration:1,   amount:400,  status:'pending',   mode:'online' },
+];
+
+const TUTOR_BOOKINGS = [
+  { id:'tb1', student:'Rahim Uddin',   subject:'Math',      date:'2026-05-10', time:'10:00 AM', duration:1.5, amount:900,  payout:810,  status:'confirmed', mode:'online' },
+  { id:'tb2', student:'Sara Ahmed',    subject:'Physics',   date:'2026-05-12', time:'3:00 PM',  duration:1,   amount:600,  payout:540,  status:'pending',   mode:'online' },
+  { id:'tb3', student:'Jabir Islam',   subject:'Math',      date:'2026-04-20', time:'11:00 AM', duration:2,   amount:1200, payout:1080, status:'completed', mode:'offline' },
+  { id:'tb4', student:'Mitu Begum',    subject:'Physics',   date:'2026-04-08', time:'5:00 PM',  duration:1,   amount:600,  payout:540,  status:'completed', mode:'online' },
+];
+
+const ADMIN_USERS = [
+  { id:'u1', name:'Rahim Uddin Ahmed', email:'student@demo.com', role:'student', active:true,  joined:'2025-09-01', bookings:4 },
+  { id:'u2', name:'Dr. Fatema Begum', email:'tutor@demo.com',   role:'tutor',   active:true,  joined:'2025-08-15', bookings:12 },
+  { id:'u3', name:'Admin Rahman',     email:'admin@demo.com',   role:'admin',   active:true,  joined:'2025-01-01', bookings:0 },
+  { id:'u4', name:'Sara Ahmed',       email:'sara@test.com',    role:'student', active:true,  joined:'2025-11-10', bookings:3 },
+  { id:'u5', name:'Jabir Islam',      email:'jabir@test.com',   role:'student', active:false, joined:'2025-10-05', bookings:1 },
+  { id:'u6', name:'Mitu Begum',       email:'mitu@test.com',    role:'student', active:true,  joined:'2025-12-20', bookings:2 },
+];
+
+const PENDING_TUTORS = [
+  { id:'pt1', name:'Kamrul Hasan',  subjects:'Math, ICT',       location:'Khulna',    rate:400, exp:3 },
+  { id:'pt2', name:'Riya Das',      subjects:'English, Bangla', location:'Dhaka',     rate:300, exp:2 },
+  { id:'pt3', name:'Tariq Ahmed',   subjects:'Physics',         location:'Mymensingh',rate:450, exp:5 },
+];
+
+const FEATURES = [
+  { icon:'🎬', title:'Video Lessons', desc:'Short, focused lessons from expert educators across all subjects.', color:'#teal-dim' },
+  { icon:'👩‍🏫', title:'Live Tutors', desc:'Book 1-on-1 sessions with verified tutors, online or in-person.', color:'indigo-dim' },
+  { icon:'⭐', title:'Premium Content', desc:'Unlock exclusive deep-dive courses with a Premium subscription.', color:'amber-dim' },
+  { icon:'📱', title:'Learn Anywhere', desc:'Access on any device. Download lessons for offline study.', color:'teal-dim' },
+  { icon:'🏆', title:'Certified Progress', desc:'Earn certificates as you complete courses and modules.', color:'green-dim' },
+  { icon:'🔒', title:'Safe & Secure', desc:'Your data and payments are encrypted and fully protected.', color:'rose-dim' },
+];
+
+const TESTIMONIALS = [
+  { text:'TutorBD helped me improve my Physics grade from C to A+ in just two months. The tutors are incredibly knowledgeable!', name:'Imran Hossain', role:'HSC Student, Dhaka', initials:'IH', color:'#0d9488' },
+  { text:'I found the perfect Chemistry tutor through TutorBD. The booking system is seamless and the video lessons are excellent.', name:'Tania Akter', role:'SSC Student, Chittagong', initials:'TA', color:'#4f46e5' },
+  { text:'As a tutor, TutorBD has given me a platform to reach hundreds of students. The commission is fair and payouts are on time.', name:'Prof. Karim', role:'Math Tutor, Rajshahi', initials:'PK', color:'#d97706' },
+];
+
+const FAQS = [
+  { q:'Can I cancel my subscription anytime?', a:'Yes, you can cancel anytime. Your access continues until the end of the billing period.' },
+  { q:'How does tutor booking work?', a:'Browse tutors, select your preferred time slot, and pay securely. The tutor confirms within 24 hours.' },
+  { q:'Is there a refund policy?', a:'Yes, if a tutor cancels or the session quality is unsatisfactory, you get a full refund.' },
+  { q:'Can I access content offline?', a:'Premium subscribers can download videos for offline viewing on the mobile app.' },
+];
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+function navigate(page, data={}) {
+  // Close mobile menu
+  document.getElementById('mobile-menu').classList.remove('open');
+
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  // Show target
+  const pageMap = {
+    'home': 'page-home',
+    'login': 'page-login',
+    'register': 'page-register',
+    'tutors': 'page-tutors',
+    'booking': 'page-booking',
+    'subscribe': 'page-subscribe',
+    'student-dash': 'page-student-dash',
+    'tutor-dash': 'page-tutor-dash',
+    'admin': 'page-admin',
+  };
+  const el = document.getElementById(pageMap[page] || 'page-home');
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+
+  // Run page-specific initializers
+  const inits = {
+    'home': initHome,
+    'tutors': initTutors,
+    'booking': () => { if(data.tutor) APP.bookingTutor=data.tutor; APP.bookingStep=1; APP.bookingData={}; initBooking(); },
+    'subscribe': initSubscribe,
+    'student-dash': initStudentDash,
+    'tutor-dash': initTutorDash,
+    'admin': initAdminPanel,
+  };
+  if (inits[page]) inits[page]();
+  renderNavAuth();
+}
+
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+function renderNavAuth() {
+  const u = APP.currentUser;
+  const authEl = document.getElementById('nav-auth-area');
+  const mobileAuthEl = document.getElementById('mobile-auth-area');
+
+  if (!u) {
+    authEl.innerHTML = `
+      <button class="btn btn-ghost btn-sm" onclick="navigate('login')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="navigate('register')">Sign Up</button>`;
+    mobileAuthEl.innerHTML = `
+      <button class="mobile-nav-link" onclick="navigate('login');closeMobileMenu()">🔐 Login</button>
+      <button class="mobile-nav-link" onclick="navigate('register');closeMobileMenu()">✨ Sign Up Free</button>`;
+  } else {
+    const dashPage = {student:'student-dash',tutor:'tutor-dash',admin:'admin'}[u.role];
+    const roleColors = {student:'#0d9488',tutor:'#4f46e5',admin:'#d97706'};
+    authEl.innerHTML = `
+      <div class="flex-gap gap-8">
+        <span style="font-size:13px;color:var(--muted);font-weight:500;">${u.name.split(' ')[0]}</span>
+        <div class="nav-avatar" style="background:${roleColors[u.role]};" onclick="navigate('${dashPage}')">${u.initials}</div>
+        <button class="btn btn-ghost btn-sm" onclick="doLogout()">Logout</button>
+      </div>`;
+    mobileAuthEl.innerHTML = `
+      <button class="mobile-nav-link" onclick="navigate('${dashPage}');closeMobileMenu()">📊 Dashboard</button>
+      <button class="mobile-nav-link" onclick="doLogout()">🚪 Logout</button>`;
+  }
+}
+
+/* ════════════════════════════════════════
+   AUTH
+════════════════════════════════════════ */
+function selectRole(r) {
+  APP.regRole = r;
+  document.getElementById('rt-student').classList.toggle('active', r==='student');
+  document.getElementById('rt-tutor').classList.toggle('active', r==='tutor');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pw    = document.getElementById('login-pw').value;
+  const alertEl = document.getElementById('login-alert');
+
+  if (!email || !pw) {
+    alertEl.innerHTML = '<div class="alert alert-error">Please enter your email and password.</div>';
+    return;
+  }
+
+  const user = DEMO_ACCOUNTS.find(u=>u.email===email);
+  if (!user || pw.length < 3) {
+    alertEl.innerHTML = '<div class="alert alert-error">Invalid credentials. Use a demo account listed below.</div>';
+    return;
+  }
+
+  APP.currentUser = user;
+  APP.subscription = (user.role==='student') ? { plan:'monthly', active:true, expires:'2026-06-01' } : null;
+  alertEl.innerHTML = '';
+  toast(`Welcome back, ${user.name.split(' ')[0]}! 👋`, 'success');
+
+  const dest = {student:'student-dash', tutor:'tutor-dash', admin:'admin'}[user.role];
+  navigate(dest);
+}
+
+function doRegister() {
+  const name   = document.getElementById('reg-name').value.trim();
+  const email  = document.getElementById('reg-email').value.trim();
+  const pw     = document.getElementById('reg-pw').value;
+  const alertEl= document.getElementById('register-alert');
+
+  if (!name||!email||!pw) { alertEl.innerHTML='<div class="alert alert-error">Please fill in all fields.</div>'; return; }
+  if (pw.length < 6) { alertEl.innerHTML='<div class="alert alert-error">Password must be at least 6 characters.</div>'; return; }
+  if (!email.includes('@')) { alertEl.innerHTML='<div class="alert alert-error">Please enter a valid email address.</div>'; return; }
+
+  APP.currentUser = {
+    id:'u_new', email, role: APP.regRole,
+    name, initials: name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2),
+    color: APP.regRole==='tutor'?'#4f46e5':'#0d9488'
+  };
+  APP.subscription = null;
+  toast(`Account created! Welcome to TutorBD, ${name.split(' ')[0]}! 🎉`, 'success');
+
+  navigate(APP.regRole==='tutor' ? 'tutor-dash' : 'student-dash');
+}
+
+function doLogout() {
+  APP.currentUser = null;
+  APP.subscription = null;
+  toast('Logged out successfully.', 'info');
+  navigate('home');
+}
+
+/* ════════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════════ */
+function initHome() {
+  renderCategories();
+  renderVideoGrid(VIDEOS);
+  renderFeatures();
+  renderHomeTutors();
+  renderTestimonials();
+}
+
+function renderCategories() {
+  const el = document.getElementById('home-categories');
+  if (!el) return;
+  el.innerHTML = CATEGORIES.map(c=>`
+    <button class="tag ${c===APP.videoCategory?'active':''}" onclick="filterByCategory('${c}')">${c}</button>
+  `).join('');
+}
+
+function filterByCategory(cat) {
+  APP.videoCategory = cat;
+  renderCategories();
+  const vids = cat==='All' ? VIDEOS : VIDEOS.filter(v=>v.category===cat);
+  renderVideoGrid(vids);
+}
+
+function doSearch() {
+  const q = (document.getElementById('hero-search')?.value||'').toLowerCase().trim();
+  if (!q) { filterByCategory('All'); return; }
+  const vids = VIDEOS.filter(v=>v.title.toLowerCase().includes(q)||v.category.toLowerCase().includes(q)||v.instructor.toLowerCase().includes(q));
+  APP.videoCategory = 'All';
+  renderCategories();
+  renderVideoGrid(vids);
+  if (vids.length===0) toast('No videos found. Try a different search.','info');
+}
+
+function renderVideoGrid(vids) {
+  const el = document.getElementById('home-video-grid');
+  if (!el) return;
+  const hasSub = APP.subscription?.active;
+
+  el.innerHTML = vids.map(v => {
+    const locked = v.premium && !hasSub;
+    const mins = Math.floor(v.duration/60), secs = v.duration%60;
+    return `
+    <div class="card video-card" onclick="${locked?`navigate('subscribe')`:`playVideo('${v.id}')`}">
+      <div class="card-body" style="padding:0;">
+        <div class="video-thumb">
+          <div class="video-thumb-inner">${v.emoji}</div>
+          <div class="video-thumb-overlay"></div>
+          <div class="video-play-btn">▶</div>
+          <div class="video-duration">${mins}:${String(secs).padStart(2,'0')}</div>
+          ${v.premium?`<div class="video-premium-tag"><span class="badge badge-amber">PREMIUM</span></div>`:''}
+          ${locked?`<div class="video-lock">🔒</div>`:''}
+        </div>
+        <div style="padding:14px 16px 16px;">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">${v.category}</div>
+          <div style="font-family:var(--font-display);font-size:14px;font-weight:600;line-height:1.4;margin-bottom:8px;color:var(--ink);">${v.title}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">by ${v.instructor}</div>
+          <div class="video-meta">
+            <span>👁 ${v.views.toLocaleString()}</span>
+            <span>👍 ${v.likes}</span>
+            ${locked?`<span style="color:var(--amber);">🔓 Subscribe</span>`:''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || `
+    <div class="empty-state" style="grid-column:1/-1;">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No videos found</h3>
+      <p>Try a different category or search term</p>
+    </div>`;
+}
+
+function playVideo(id) {
+  const v = VIDEOS.find(x=>x.id===id);
+  if (!v) return;
+  showModal('Now Playing', `
+    <div style="background:var(--ink);border-radius:var(--r-lg);padding-top:56.25%;position:relative;margin-bottom:20px;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;">${v.emoji}</div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,0.15);border:2px solid white;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:20px;color:white;">▶</div>
+    </div>
+    <h3 style="margin-bottom:6px;">${v.title}</h3>
+    <p style="font-size:14px;color:var(--muted);">By ${v.instructor} · ${v.category} · ${Math.floor(v.duration/60)}min</p>
+    <div class="flex-gap mt-16">
+      <span class="badge badge-teal">👁 ${v.views.toLocaleString()} views</span>
+      <span class="badge badge-amber">👍 ${v.likes} likes</span>
+    </div>
+  `, [{label:'Close',cls:'btn-ghost',action:'closeModal'}]);
+}
+
+function renderFeatures() {
+  const el = document.getElementById('features-grid');
+  if (!el) return;
+  const colors = ['var(--teal-dim)','var(--indigo-dim)','var(--amber-dim)','var(--teal-dim)','var(--green-dim)','var(--rose-dim)'];
+  el.innerHTML = FEATURES.map((f,i)=>`
+    <div class="card card-body" style="text-align:center;padding:28px 24px;">
+      <div class="feature-icon" style="background:${colors[i]};margin:0 auto 14px;">${f.icon}</div>
+      <h4 style="margin-bottom:8px;">${f.title}</h4>
+      <p style="font-size:14px;color:var(--muted);">${f.desc}</p>
+    </div>
+  `).join('');
+}
+
+function renderHomeTutors() {
+  const el = document.getElementById('home-tutors-grid');
+  if (!el) return;
+  el.innerHTML = TUTORS_DATA.slice(0,4).map(tutorCardHTML).join('');
+}
+
+function tutorCardHTML(t) {
+  const stars = '★'.repeat(Math.round(t.rating))+'☆'.repeat(5-Math.round(t.rating));
+  return `
+  <div class="card tutor-card" onclick="openTutorProfile('${t.id}')">
+    <div class="card-body">
+      <div class="tutor-card-header">
+        <div class="tutor-avatar" style="background:${t.color};">${t.initials}</div>
+        <div>
+          <div class="tutor-name">${t.name}</div>
+          <div class="tutor-subjects">${t.subjects.join(', ')}</div>
+          <div class="tutor-rating" style="margin-top:6px;">
+            <span class="stars" style="font-size:13px;">${stars}</span>
+            <span style="font-weight:600;font-size:13px;margin-left:4px;">${t.rating}</span>
+            <span style="color:var(--dim);font-size:12px;"> (${t.reviews})</span>
+          </div>
+        </div>
+      </div>
+      <div class="tutor-subjects-tags">
+        ${t.subjects.map(s=>`<span class="tutor-subject-tag">${s}</span>`).join('')}
+        ${t.online?`<span class="badge badge-teal" style="font-size:10px;">Online</span>`:''}
+        ${t.offline?`<span class="badge badge-slate" style="font-size:10px;">In-Person</span>`:''}
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:0;">${t.bio.slice(0,90)}…</p>
+      <div class="tutor-card-footer">
+        <div>
+          <div class="tutor-rate">৳${t.rate}<span>/hr</span></div>
+          <div style="font-size:12px;color:var(--muted);">${t.exp}yr experience</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();bookTutor('${t.id}')">Book Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderTestimonials() {
+  const el = document.getElementById('testimonials-grid');
+  if (!el) return;
+  el.innerHTML = TESTIMONIALS.map(t=>`
+    <div class="card testimonial-card">
+      <div class="testimonial-text">"${t.text}"</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:${t.color};">${t.initials}</div>
+          <div>
+            <div class="testimonial-name">${t.name}</div>
+            <div class="testimonial-role">${t.role}</div>
+          </div>
+        </div>
+        <div class="stars" style="font-size:13px;">★★★★★</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════════════════════
+   TUTORS PAGE
+════════════════════════════════════════ */
+function initTutors() {
+  APP.tutorsSorted = [...TUTORS_DATA];
+  renderTutorGrid(APP.tutorsSorted);
+}
+
+function applyTutorFilters() {
+  const subject  = document.getElementById('f-subject')?.value||'';
+  const location = document.getElementById('f-location')?.value||'';
+  const mode     = document.getElementById('f-mode')?.value||'';
+  const minRate  = parseFloat(document.getElementById('f-min')?.value)||0;
+  const maxRate  = parseFloat(document.getElementById('f-max')?.value)||Infinity;
+  const minRating= parseFloat(document.getElementById('f-rating')?.value)||0;
+
+  let results = TUTORS_DATA.filter(t=>{
+    if (subject   && !t.subjects.includes(subject)) return false;
+    if (location  && t.location !== location) return false;
+    if (mode==='online'  && !t.online) return false;
+    if (mode==='offline' && !t.offline) return false;
+    if (mode==='both'    && !(t.online&&t.offline)) return false;
+    if (t.rate < minRate || t.rate > maxRate) return false;
+    if (t.rating < minRating) return false;
+    return true;
+  });
+
+  APP.tutorsSorted = results;
+  renderTutorGrid(results);
+  toast(`Found ${results.length} tutor${results.length!==1?'s':''}`, 'info');
+}
+
+function clearTutorFilters() {
+  ['f-subject','f-location','f-mode','f-min','f-max','f-rating'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (el) el.value = (id==='f-rating'?'0':'');
+  });
+  APP.tutorsSorted = [...TUTORS_DATA];
+  renderTutorGrid(TUTORS_DATA);
+}
+
+function sortTutors(method) {
+  let arr = [...APP.tutorsSorted];
+  if (method==='rating')     arr.sort((a,b)=>b.rating-a.rating);
+  if (method==='price-asc')  arr.sort((a,b)=>a.rate-b.rate);
+  if (method==='price-desc') arr.sort((a,b)=>b.rate-a.rate);
+  if (method==='exp')        arr.sort((a,b)=>b.exp-a.exp);
+  renderTutorGrid(arr);
+}
+
+function renderTutorGrid(tutors) {
+  const el = document.getElementById('tutor-grid');
+  const countEl = document.getElementById('tutor-result-count');
+  if (!el) return;
+  if (countEl) countEl.textContent = `Showing ${tutors.length} of ${TUTORS_DATA.length} tutors`;
+  el.innerHTML = tutors.map(tutorCardHTML).join('') || `
+    <div class="empty-state" style="grid-column:1/-1;">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No tutors found</h3>
+      <p>Try adjusting your filters</p>
+      <button class="btn btn-outline" onclick="clearTutorFilters()">Clear Filters</button>
+    </div>`;
+}
+
+function openTutorProfile(id) {
+  const t = TUTORS_DATA.find(x=>x.id===id);
+  if (!t) return;
+  const stars = '★'.repeat(Math.round(t.rating))+'☆'.repeat(5-Math.round(t.rating));
+  showModal(t.name, `
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+      <div class="tutor-avatar" style="background:${t.color};width:64px;height:64px;font-size:24px;">${t.initials}</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;color:var(--muted);">${t.subjects.join(', ')}</div>
+        <div style="margin:6px 0;"><span class="stars">${stars}</span> <strong>${t.rating}</strong> <span style="color:var(--muted);font-size:13px;">(${t.reviews} reviews)</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <span class="badge badge-slate">📍 ${t.location}</span>
+          <span class="badge badge-slate">${t.exp} yrs exp</span>
+          ${t.online?`<span class="badge badge-teal">💻 Online</span>`:''}
+          ${t.offline?`<span class="badge badge-slate">📍 In-Person</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p style="font-size:14px;color:var(--slate);line-height:1.7;margin-bottom:16px;">${t.bio}</p>
+    <div style="background:var(--surface-2);border-radius:var(--r-lg);padding:16px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:700;">৳${t.rate}<span style="font-size:14px;font-weight:400;color:var(--muted);font-family:var(--font-body);">/hour</span></div>
+        <div style="font-size:12px;color:var(--muted);">10% platform fee applies</div>
+      </div>
+      <button class="btn btn-primary" onclick="closeModal();bookTutor('${t.id}')">Book Session →</button>
+    </div>
+  `, [{label:'Close',cls:'btn-ghost',action:'closeModal'}]);
+}
+
+function bookTutor(id) {
+  if (!APP.currentUser) { toast('Please login to book a session.','info'); navigate('login'); return; }
+  if (APP.currentUser.role!=='student') { toast('Only students can book sessions.','info'); return; }
+  closeModal();
+  navigate('booking', { tutor: TUTORS_DATA.find(t=>t.id===id) });
+}
+
+/* ════════════════════════════════════════
+   BOOKING PAGE
+════════════════════════════════════════ */
+function initBooking() {
+  if (!APP.bookingTutor) { navigate('tutors'); return; }
+  renderBookingSteps();
+  renderBookingContent();
+  renderBookingSidebar();
+}
+
+function renderBookingSteps() {
+  const el = document.getElementById('booking-steps');
+  if (!el) return;
+  const steps = ['Session Details','Review & Confirm','Payment'];
+  el.innerHTML = steps.map((s,i)=>{
+    const n = i+1;
+    const cls = n<APP.bookingStep?'done':n===APP.bookingStep?'active':'';
+    return `<div class="booking-step ${cls}"><div class="booking-step-num">${n<APP.bookingStep?'✓':n}</div><div class="booking-step-label">${s}</div></div>`;
+  }).join('');
+}
+
+function renderBookingContent() {
+  const el = document.getElementById('booking-form-area');
+  const t = APP.bookingTutor;
+  if (!el||!t) return;
+
+  if (APP.bookingStep===1) {
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    el.innerHTML = `
+    <div class="card card-body" style="margin-bottom:20px;">
+      <div class="flex-gap gap-16">
+        <div class="tutor-avatar" style="background:${t.color};width:52px;height:52px;">${t.initials}</div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">${t.name}</div>
+          <div style="color:var(--muted);font-size:13px;">${t.subjects.join(', ')} · ৳${t.rate}/hr</div>
+          <div class="stars" style="font-size:12px;margin-top:3px;">${'★'.repeat(Math.round(t.rating))}${'☆'.repeat(5-Math.round(t.rating))} ${t.rating}</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-body">
+      <h3 style="margin-bottom:20px;">Session Details</h3>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="form-group">
+          <label class="form-label">Date & Time</label>
+          <input class="form-control" type="datetime-local" id="book-datetime"
+            min="${tomorrow.toISOString().slice(0,16)}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration</label>
+          <select class="form-control" id="book-duration" onchange="updateBookingPreview()">
+            <option value="0.5">30 minutes</option>
+            <option value="1" selected>1 hour</option>
+            <option value="1.5">1.5 hours</option>
+            <option value="2">2 hours</option>
+            <option value="3">3 hours</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teaching Mode</label>
+          <div class="mode-btns">
+            <button class="mode-btn ${t.online?'active':''}" id="mode-online" onclick="selectMode('online')" ${!t.online?'disabled style="opacity:.4;cursor:not-allowed;"':''}>💻 Online</button>
+            <button class="mode-btn" id="mode-offline" onclick="selectMode('offline')" ${!t.offline?'disabled style="opacity:.4;cursor:not-allowed;"':''}>📍 In-Person</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Additional Notes <span style="font-weight:400;color:var(--dim)">(optional)</span></label>
+          <textarea class="form-control" id="book-notes" placeholder="Topics you want to cover, your current level, any specific goals…"></textarea>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;">
+          <div id="booking-preview" style="font-size:14px;color:var(--muted);">Select duration to see price estimate</div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" onclick="nextBookingStep()">Continue →</button>
+      </div>
+    </div>`;
+    APP.bookingMode = t.online ? 'online' : 'offline';
+    updateBookingPreview();
+
+  } else if (APP.bookingStep===2) {
+    const d = APP.bookingData;
+    const total = (APP.bookingTutor.rate * d.duration).toFixed(0);
+    const commission = Math.round(total*0.1);
+    el.innerHTML = `
+    <div class="card card-body">
+      <h3 style="margin-bottom:20px;">Review Your Booking</h3>
+      <div style="background:var(--surface-2);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);margin-bottom:20px;">
+        ${[
+          ['Tutor', t.name],
+          ['Subject', t.subjects[0]],
+          ['Date & Time', new Date(d.datetime).toLocaleString('en-BD',{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})],
+          ['Duration', `${d.duration} hour${d.duration>1?'s':''}`],
+          ['Mode', d.mode==='online'?'💻 Online':'📍 In-Person'],
+        ].map(([l,v])=>`
+          <div class="booking-summary-row">
+            <span style="color:var(--muted);">${l}</span>
+            <span style="font-weight:500;">${v}</span>
+          </div>`).join('')}
+      </div>
+      ${d.notes?`<div class="alert alert-info mb-16"><strong>Notes:</strong> ${d.notes}</div>`:''}
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="APP.bookingStep=1;initBooking()">← Back</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="nextBookingStep()">Proceed to Payment →</button>
+      </div>
+    </div>`;
+
+  } else if (APP.bookingStep===3) {
+    const total = (APP.bookingTutor.rate * APP.bookingData.duration).toFixed(0);
+    el.innerHTML = `
+    <div class="card card-body">
+      <h3 style="margin-bottom:6px;">Mock Payment</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">This is a simulated payment — no real charges.</p>
+      <div style="background:var(--surface-2);border-radius:var(--r-xl);padding:24px;text-align:center;margin-bottom:24px;border:1px dashed var(--border-md);">
+        <div style="font-size:14px;color:var(--muted);margin-bottom:4px;">Total Amount</div>
+        <div style="font-family:var(--font-display);font-size:44px;font-weight:700;color:var(--teal);">৳${total}</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:4px;">BDT · Includes 10% platform fee</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input class="form-control" value="4242 4242 4242 4242" style="font-family:monospace;letter-spacing:.1em;" readonly/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input class="form-control" value="12/28" readonly/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input class="form-control" value="•••" readonly/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cardholder Name</label>
+          <input class="form-control" placeholder="Your name"/>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="APP.bookingStep=2;initBooking()">← Back</button>
+        <button class="btn btn-primary btn-lg" style="flex:1;" onclick="confirmBookingPayment()">✓ Pay ৳${total} Now</button>
+      </div>
+      <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--dim);">🔒 Secured by TutorBD Payment Gateway</div>
+    </div>`;
+
+  } else if (APP.bookingStep===4) {
+    const ref = 'BD-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    el.innerHTML = `
+    <div class="card card-body text-center" style="padding:48px 32px;">
+      <div style="width:72px;height:72px;background:var(--green-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px;">✅</div>
+      <h2 style="margin-bottom:10px;">Booking Confirmed!</h2>
+      <p style="color:var(--muted);margin-bottom:24px;">Your session with <strong>${t.name}</strong> has been booked successfully.</p>
+      <div style="background:var(--surface-2);border-radius:var(--r-lg);padding:16px;margin-bottom:28px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Booking Reference</div>
+        <div style="font-family:monospace;font-size:20px;font-weight:700;color:var(--ink);">${ref}</div>
+      </div>
+      <div class="alert alert-info" style="text-align:left;margin-bottom:24px;">
+        📧 A confirmation email has been sent to your registered email address.
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="navigate('student-dash')">View My Bookings</button>
+    </div>`;
+  }
+}
+
+function renderBookingSidebar() {
+  const el = document.getElementById('booking-sidebar');
+  const t = APP.bookingTutor;
+  if (!el||!t) return;
+  const dur = parseFloat(APP.bookingData.duration||1);
+  const total = (t.rate*dur).toFixed(0);
+  const comm = Math.round(total*0.1);
+  el.innerHTML = `
+    <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:16px;">Booking Summary</div>
+    <div style="display:flex;gap:10px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+      <div class="tutor-avatar" style="background:${t.color};width:44px;height:44px;font-size:16px;">${t.initials}</div>
+      <div>
+        <div style="font-weight:600;font-size:14px;">${t.name}</div>
+        <div style="font-size:12px;color:var(--muted);">${t.subjects.join(', ')}</div>
+      </div>
+    </div>
+    <div class="booking-summary-row"><span style="color:var(--muted);">Rate</span><span style="font-weight:500;">৳${t.rate}/hr</span></div>
+    <div class="booking-summary-row"><span style="color:var(--muted);">Duration</span><span style="font-weight:500;">${dur}hr</span></div>
+    <div class="booking-summary-row"><span style="color:var(--muted);">Subtotal</span><span style="font-weight:500;">৳${total}</span></div>
+    <div class="booking-summary-row"><span style="color:var(--muted);">Platform fee</span><span style="font-weight:500;color:var(--muted);">Included</span></div>
+    <div class="booking-summary-row booking-summary-total"><span>Total</span><span class="booking-summary-val">৳${total}</span></div>
+    <div style="margin-top:16px;padding:12px;background:var(--surface-2);border-radius:var(--r-lg);font-size:12px;color:var(--muted);">
+      🔒 Secure payment. Full refund if tutor cancels.
+    </div>`;
+}
+
+function selectMode(m) {
+  APP.bookingMode = m;
+  document.getElementById('mode-online')?.classList.toggle('active', m==='online');
+  document.getElementById('mode-offline')?.classList.toggle('active', m==='offline');
+}
+
+function updateBookingPreview() {
+  const dur = parseFloat(document.getElementById('book-duration')?.value||1);
+  const t = APP.bookingTutor;
+  if (!t) return;
+  const total = (t.rate*dur).toFixed(0);
+  const el = document.getElementById('booking-preview');
+  if (el) el.innerHTML = `Estimated total: <strong style="color:var(--teal);font-size:16px;">৳${total}</strong> · Platform fee: ৳${Math.round(total*0.1)}`;
+  APP.bookingData.duration = dur;
+  renderBookingSidebar();
+}
+
+function nextBookingStep() {
+  if (APP.bookingStep===1) {
+    const dt = document.getElementById('book-datetime')?.value;
+    if (!dt) { toast('Please select a date and time.','error'); return; }
+    APP.bookingData = {
+      datetime: dt,
+      duration: parseFloat(document.getElementById('book-duration')?.value||1),
+      mode: APP.bookingMode||'online',
+      notes: document.getElementById('book-notes')?.value||'',
+    };
+    APP.bookingStep = 2;
+  } else if (APP.bookingStep===2) {
+    APP.bookingStep = 3;
+  }
+  initBooking();
+}
+
+function confirmBookingPayment() {
+  // Add to student bookings
+  const t = APP.bookingTutor;
+  const d = APP.bookingData;
+  STUDENT_BOOKINGS.unshift({
+    id:'b_new', tutor:t.name, subject:t.subjects[0],
+    date:d.datetime.split('T')[0], time:d.datetime.split('T')[1]||'',
+    duration:d.duration, amount:(t.rate*d.duration),
+    status:'confirmed', mode:d.mode,
+  });
+  APP.bookingStep = 4;
+  initBooking();
+  toast('Payment successful! Booking confirmed. 🎉','success');
+}
+
+/* ════════════════════════════════════════
+   SUBSCRIBE PAGE
+════════════════════════════════════════ */
+function initSubscribe() {
+  const banner = document.getElementById('sub-active-banner');
+  const sub = APP.subscription;
+  if (banner) {
+    banner.innerHTML = sub?.active
+      ? `<div class="alert alert-success" style="display:inline-block;">✅ Your <strong>${sub.plan}</strong> subscription is active until <strong>${sub.expires}</strong></div>`
+      : '';
+  }
+  if (document.getElementById('btn-monthly')) {
+    document.getElementById('btn-monthly').disabled = !!sub?.active;
+    document.getElementById('btn-yearly').disabled = !!sub?.active;
+  }
+  const faqEl = document.getElementById('faq-list');
+  if (faqEl) {
+    faqEl.innerHTML = FAQS.map((f,i)=>`
+      <div style="border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:10px;overflow:hidden;">
+        <button onclick="toggleFAQ(${i})" style="width:100%;padding:14px 16px;background:none;border:none;text-align:left;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+          ${f.q}<span id="faq-icon-${i}" style="font-size:18px;color:var(--muted);">+</span>
+        </button>
+        <div id="faq-body-${i}" style="display:none;padding:0 16px 14px;font-size:14px;color:var(--muted);">${f.a}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleFAQ(i) {
+  const body = document.getElementById(`faq-body-${i}`);
+  const icon = document.getElementById(`faq-icon-${i}`);
+  const open = body.style.display==='block';
+  body.style.display = open?'none':'block';
+  icon.textContent = open?'+':'−';
+}
+
+function activatePlan(plan, price) {
+  if (!APP.currentUser) { toast('Please login to subscribe.','info'); navigate('login'); return; }
+  APP.subscription = { plan, active:true, expires: plan==='monthly'?'2026-06-01':'2027-05-01' };
+  toast(`🎉 ${plan.charAt(0).toUpperCase()+plan.slice(1)} plan activated! Enjoy premium content!`,'success');
+  initSubscribe();
+}
+
+/* ════════════════════════════════════════
+   STUDENT DASHBOARD
+════════════════════════════════════════ */
+function initStudentDash() {
+  const u = APP.currentUser || {name:'Student', initials:'ST', color:'#0d9488'};
+  renderSidebar('student-sidebar', [
+    {icon:'📊', label:'Overview',   tab:'overview'},
+    {icon:'📅', label:'My Bookings',tab:'bookings'},
+    {icon:'🎬', label:'My Videos',  tab:'videos'},
+    {icon:'⭐', label:'Subscription',tab:'subscription'},
+    {icon:'👤', label:'Profile',    tab:'profile'},
+  ], APP.studentTab, (tab)=>{ APP.studentTab=tab; renderStudentMain(); }, u, ()=>navigate('home'));
+  renderStudentMain();
+}
+
+function renderStudentMain() {
+  const el = document.getElementById('student-main');
+  if (!el) return;
+  const u = APP.currentUser || {name:'Student'};
+  const sub = APP.subscription;
+  const tab = APP.studentTab;
+  const totalSpent = STUDENT_BOOKINGS.reduce((a,b)=>a+(b.amount||0),0);
+
+  if (tab==='overview') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header">
+        <h2>Welcome back, ${u.name.split(' ')[0]}! 👋</h2>
+        <p>Here's your learning overview for this month</p>
+      </div>
+      ${!sub?.active?`
+      <div class="promo-banner mb-32">
+        <div><h3>🚀 Unlock Premium Content</h3><p>Get unlimited access to all premium video lessons — starting at ৳299/month</p></div>
+        <button class="btn" style="background:white;color:var(--teal);white-space:nowrap;" onclick="navigate('subscribe')">Upgrade Now →</button>
+      </div>`:''}
+      <div class="grid-4 mb-32">
+        ${[
+          {icon:'📅',label:'Total Bookings',val:STUDENT_BOOKINGS.length,color:'var(--teal-dim)',txt:'var(--teal)'},
+          {icon:'✅',label:'Completed',val:STUDENT_BOOKINGS.filter(b=>b.status==='completed').length,color:'var(--green-dim)',txt:'var(--green)'},
+          {icon:'⭐',label:'Plan',val:sub?.active?sub.plan.charAt(0).toUpperCase()+sub.plan.slice(1):'Free',color:'var(--amber-dim)',txt:'var(--amber)'},
+          {icon:'💰',label:'Total Spent',val:'৳'+totalSpent.toLocaleString(),color:'var(--indigo-dim)',txt:'var(--indigo)'},
+        ].map(s=>`
+          <div class="card stat-card">
+            <div class="stat-card-icon" style="background:${s.color};">${s.icon}</div>
+            <div class="stat-num" style="color:${s.txt};">${s.val}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>`).join('')}
+      </div>
+      <div class="flex-between mb-16">
+        <h3 style="font-size:18px;">Recent Bookings</h3>
+        <button class="btn btn-ghost btn-sm" onclick="APP.studentTab='bookings';renderStudentMain()">View All</button>
+      </div>
+      <div class="table-wrap mb-24">
+        ${STUDENT_BOOKINGS.slice(0,3).map(b=>bookingItemHTML(b,'student')).join('')}
+      </div>
+      <div class="flex-gap" style="flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="navigate('tutors')">🔍 Find a Tutor</button>
+        <button class="btn btn-outline" onclick="navigate('home')">🎬 Browse Videos</button>
+        ${!sub?.active?`<button class="btn btn-amber" onclick="navigate('subscribe')">⭐ Upgrade to Premium</button>`:''}
+      </div>
+    </div>`;
+  } else if (tab==='bookings') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>My Bookings</h2><p>Track all your tutor sessions</p></div>
+      ${STUDENT_BOOKINGS.length?`
+      <div class="table-wrap">
+        ${STUDENT_BOOKINGS.map(b=>bookingItemHTML(b,'student')).join('')}
+      </div>`:`
+      <div class="empty-state">
+        <div class="empty-state-icon">📅</div>
+        <h3>No bookings yet</h3>
+        <p>Book your first session with a tutor</p>
+        <button class="btn btn-primary" onclick="navigate('tutors')">Find Tutors</button>
+      </div>`}
+    </div>`;
+  } else if (tab==='videos') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Continue Learning</h2><p>Pick up where you left off</p></div>
+      <div class="grid-auto">
+        ${VIDEOS.filter(v=>!v.premium).slice(0,6).map(v=>{
+          const m=Math.floor(v.duration/60),s=v.duration%60;
+          return `
+          <div class="card video-card" onclick="playVideo('${v.id}')">
+            <div class="card-body" style="padding:0;">
+              <div class="video-thumb">
+                <div class="video-thumb-inner">${v.emoji}</div>
+                <div class="video-thumb-overlay"></div>
+                <div class="video-duration">${m}:${String(s).padStart(2,'0')}</div>
+                <div class="video-play-btn">▶</div>
+              </div>
+              <div style="padding:12px 14px 14px;">
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">${v.category}</div>
+                <div style="font-family:var(--font-display);font-size:13px;font-weight:600;">${v.title}</div>
+                <div class="progress-bar mt-8"><div class="progress-fill" style="width:${Math.random()*70+10}%;"></div></div>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  } else if (tab==='subscription') {
+    const sub = APP.subscription;
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Subscription</h2><p>Manage your plan</p></div>
+      ${sub?.active?`
+      <div class="card card-body mb-24" style="border-left:4px solid var(--teal);">
+        <div class="flex-between">
+          <div>
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:4px;">${sub.plan.charAt(0).toUpperCase()+sub.plan.slice(1)} Plan</div>
+            <div style="color:var(--muted);font-size:14px;">Active until <strong>${sub.expires}</strong></div>
+          </div>
+          <span class="badge badge-teal" style="font-size:13px;">Active</span>
+        </div>
+        <div class="divider"></div>
+        <div class="flex-gap">
+          <button class="btn btn-ghost btn-sm" onclick="APP.subscription=null;toast('Subscription cancelled','info');renderStudentMain()">Cancel Subscription</button>
+        </div>
+      </div>`:`
+      <div class="alert alert-amber mb-24">You are on the Free plan. <strong onclick="navigate('subscribe')" style="cursor:pointer;color:var(--amber);text-decoration:underline;">Upgrade to Premium →</strong></div>`}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <div class="card card-body">
+          <div style="font-size:22px;margin-bottom:10px;">🎬</div>
+          <h4 style="margin-bottom:4px;">Premium Videos</h4>
+          <p style="font-size:13px;color:var(--muted);">${sub?.active?'Unlocked — enjoy all premium content':'Upgrade to access'}</p>
+        </div>
+        <div class="card card-body">
+          <div style="font-size:22px;margin-bottom:10px;">📅</div>
+          <h4 style="margin-bottom:4px;">Unlimited Bookings</h4>
+          <p style="font-size:13px;color:var(--muted);">${sub?.active?'Book as many sessions as you need':'1 booking/month on free plan'}</p>
+        </div>
+        <div class="card card-body">
+          <div style="font-size:22px;margin-bottom:10px;">🏆</div>
+          <h4 style="margin-bottom:4px;">Certificates</h4>
+          <p style="font-size:13px;color:var(--muted);">${sub?.active?'Download certificates for completed courses':'Premium feature'}</p>
+        </div>
+      </div>
+    </div>`;
+  } else if (tab==='profile') {
+    el.innerHTML = `
+    <div class="dash-main-inner" style="max-width:600px;">
+      <div class="dash-header"><h2>My Profile</h2><p>Manage your personal information</p></div>
+      <div class="card card-body mb-20">
+        <div class="flex-gap gap-16 mb-24">
+          <div class="nav-avatar" style="background:${u.color||'#0d9488'};width:64px;height:64px;font-size:24px;border-radius:50%;">${u.initials}</div>
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:20px;">${u.name}</div>
+            <div style="color:var(--muted);font-size:14px;">${u.email}</div>
+            <span class="badge badge-teal mt-8">Student</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" value="${u.name}"/></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="${u.email}"/></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-control" placeholder="+880 1xxx xxxxxx"/></div>
+            <div class="form-group"><label class="form-label">City</label><input class="form-control" placeholder="Dhaka"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Study Level</label>
+            <select class="form-control"><option>SSC</option><option>HSC</option><option>University</option></select>
+          </div>
+          <button class="btn btn-primary" onclick="toast('Profile updated successfully!','success')">Save Changes</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function bookingItemHTML(b, role) {
+  const statusCls = {pending:'status-pending',confirmed:'status-confirmed',completed:'status-completed',cancelled:'status-cancelled'}[b.status];
+  const name = role==='student' ? b.tutor : b.student;
+  return `
+  <div class="booking-item">
+    <div style="flex:1;min-width:0;">
+      <div style="font-weight:600;font-size:14px;">${name} — ${b.subject}</div>
+      <div style="font-size:13px;color:var(--muted);">${b.date} · ${b.duration}hr · ${b.mode}</div>
+    </div>
+    <div style="font-weight:600;color:var(--ink);font-size:14px;">৳${b.amount}</div>
+    <span class="booking-status ${statusCls}" style="text-transform:capitalize;">${b.status}</span>
+    ${role==='tutor'&&b.status==='pending'?`
+    <div class="flex-gap gap-8">
+      <button class="btn btn-success btn-sm" onclick="updateTutorBooking('${b.id}','confirmed')">Confirm</button>
+      <button class="btn btn-danger btn-sm" onclick="updateTutorBooking('${b.id}','cancelled')">Decline</button>
+    </div>`:''}
+    ${role==='tutor'&&b.status==='confirmed'?`<button class="btn btn-ghost btn-sm" onclick="updateTutorBooking('${b.id}','completed')">Mark Done</button>`:''}
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   TUTOR DASHBOARD
+════════════════════════════════════════ */
+function initTutorDash() {
+  const u = APP.currentUser || {name:'Tutor', initials:'TU', color:'#4f46e5'};
+  renderSidebar('tutor-sidebar', [
+    {icon:'📊', label:'Overview',  tab:'overview'},
+    {icon:'📅', label:'Bookings',  tab:'bookings'},
+    {icon:'✏️', label:'Profile',   tab:'profile'},
+    {icon:'💰', label:'Earnings',  tab:'earnings'},
+  ], APP.tutorTab, (tab)=>{ APP.tutorTab=tab; renderTutorMain(); }, u, ()=>navigate('home'));
+  renderTutorMain();
+}
+
+function renderTutorMain() {
+  const el = document.getElementById('tutor-main');
+  if (!el) return;
+  const tab = APP.tutorTab;
+  const u = APP.currentUser || {name:'Tutor'};
+  const earnings = TUTOR_BOOKINGS.filter(b=>b.status==='completed').reduce((a,b)=>a+b.payout,0);
+  const pending  = TUTOR_BOOKINGS.filter(b=>b.status==='pending').length;
+
+  if (tab==='overview') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header">
+        <h2>Tutor Dashboard</h2>
+        <p>Manage your sessions and track your earnings</p>
+      </div>
+      <div class="grid-4 mb-32">
+        ${[
+          {icon:'📅',label:'Total Bookings',val:TUTOR_BOOKINGS.length,color:'var(--teal-dim)',txt:'var(--teal)'},
+          {icon:'⏳',label:'Pending',val:pending,color:'var(--amber-dim)',txt:'var(--amber)'},
+          {icon:'✅',label:'Completed',val:TUTOR_BOOKINGS.filter(b=>b.status==='completed').length,color:'var(--green-dim)',txt:'var(--green)'},
+          {icon:'💰',label:'Total Earned',val:'৳'+earnings.toLocaleString(),color:'var(--indigo-dim)',txt:'var(--indigo)'},
+        ].map(s=>`
+          <div class="card stat-card">
+            <div class="stat-card-icon" style="background:${s.color};">${s.icon}</div>
+            <div class="stat-num" style="color:${s.txt};">${s.val}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>`).join('')}
+      </div>
+      ${pending>0?`<div class="alert alert-amber mb-16">You have <strong>${pending} pending</strong> booking request${pending>1?'s':''} awaiting your response.</div>`:''}
+      <div class="flex-between mb-16">
+        <h3 style="font-size:18px;">Recent Bookings</h3>
+        <button class="btn btn-ghost btn-sm" onclick="APP.tutorTab='bookings';renderTutorMain()">View All</button>
+      </div>
+      <div class="table-wrap">
+        ${TUTOR_BOOKINGS.slice(0,3).map(b=>bookingItemHTML(b,'tutor')).join('')}
+      </div>
+    </div>`;
+  } else if (tab==='bookings') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>All Bookings</h2><p>View and manage all your sessions</p></div>
+      <div class="table-wrap">
+        ${TUTOR_BOOKINGS.map(b=>bookingItemHTML(b,'tutor')).join('')}
+      </div>
+    </div>`;
+  } else if (tab==='profile') {
+    el.innerHTML = `
+    <div class="dash-main-inner" style="max-width:600px;">
+      <div class="dash-header"><h2>Edit Profile</h2><p>Keep your profile up-to-date to attract more students</p></div>
+      <div class="card card-body">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-group"><label class="form-label">Bio</label>
+            <textarea class="form-control" style="min-height:100px;" placeholder="Tell students about your teaching experience, qualifications and approach…">PhD from BUET. Specialized in HSC and university-level Math &amp; Physics. 8+ years teaching experience with 4.9 average rating.</textarea>
+          </div>
+          <div class="form-group"><label class="form-label">Subjects (comma-separated)</label>
+            <input class="form-control" value="Math, Physics"/>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Hourly Rate (৳)</label><input class="form-control" type="number" value="600"/></div>
+            <div class="form-group"><label class="form-label">Experience (years)</label><input class="form-control" type="number" value="8"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Location</label>
+            <select class="form-control"><option>Dhaka</option><option>Chittagong</option><option>Sylhet</option><option>Rajshahi</option><option>Khulna</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Education</label><input class="form-control" value="PhD Mathematics, BUET"/></div>
+          <div class="form-group"><label class="form-label">Languages</label><input class="form-control" value="Bengali, English"/></div>
+          <div style="display:flex;gap:24px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:var(--slate);font-weight:500;">
+              <input type="checkbox" checked style="accent-color:var(--teal);width:16px;height:16px;"/> Online Sessions
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:var(--slate);font-weight:500;">
+              <input type="checkbox" style="accent-color:var(--teal);width:16px;height:16px;"/> In-Person Sessions
+            </label>
+          </div>
+          <button class="btn btn-primary" onclick="toast('Profile updated successfully! 🎉','success')">Save Profile</button>
+        </div>
+      </div>
+    </div>`;
+  } else if (tab==='earnings') {
+    const completed = TUTOR_BOOKINGS.filter(b=>b.status==='completed');
+    const confirmed = TUTOR_BOOKINGS.filter(b=>b.status==='confirmed');
+    const totalEarned  = completed.reduce((a,b)=>a+b.payout,0);
+    const pendingPayout= confirmed.reduce((a,b)=>a+b.payout,0);
+    const chartData = [{label:'Jan',v:60},{label:'Feb',v:80},{label:'Mar',v:55},{label:'Apr',v:110},{label:'May',v:90},{label:'Jun',v:70}];
+    const maxV = Math.max(...chartData.map(d=>d.v));
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Earnings</h2><p>Platform commission: 10% — You keep 90%</p></div>
+      <div class="grid-3 mb-28">
+        ${[
+          {icon:'💰',label:'Total Earned',val:'৳'+totalEarned.toLocaleString(),color:'var(--teal-dim)',txt:'var(--teal)'},
+          {icon:'⏳',label:'Pending Payout',val:'৳'+pendingPayout.toLocaleString(),color:'var(--amber-dim)',txt:'var(--amber)'},
+          {icon:'🏦',label:'Withdrawn',val:'৳0',color:'var(--indigo-dim)',txt:'var(--indigo)'},
+        ].map(s=>`
+          <div class="card stat-card">
+            <div class="stat-card-icon" style="background:${s.color};">${s.icon}</div>
+            <div class="stat-num" style="color:${s.txt};">${s.val}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>`).join('')}
+      </div>
+      <div class="card card-body mb-24">
+        <h4 style="margin-bottom:20px;">Monthly Bookings (Mock Data)</h4>
+        <div class="chart-bar-wrap">
+          ${chartData.map(d=>`
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+              <div class="chart-bar" style="width:100%;height:${(d.v/maxV)*140}px;position:relative;">
+                <div class="chart-bar-val">৳${d.v*100}</div>
+              </div>
+              <div class="chart-bar-label">${d.label}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="card card-body mb-16">
+        <h4 style="margin-bottom:16px;">Earnings Breakdown</h4>
+        ${completed.map(b=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-weight:600;font-size:14px;">${b.student} — ${b.subject}</div>
+              <div style="font-size:12px;color:var(--muted);">${b.date} · ${b.duration}hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:var(--green);font-weight:700;">৳${b.payout}</div>
+              <div style="font-size:11px;color:var(--dim);">Total: ৳${b.amount}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-primary" onclick="toast('Withdrawal request submitted! Processing in 2-3 business days.','success')">Request Payout — ৳${totalEarned}</button>
+    </div>`;
+  }
+}
+
+function updateTutorBooking(id, status) {
+  const b = TUTOR_BOOKINGS.find(x=>x.id===id);
+  if (b) { b.status=status; toast(`Booking ${status}!`,'success'); renderTutorMain(); }
+}
+
+/* ════════════════════════════════════════
+   ADMIN PANEL
+════════════════════════════════════════ */
+function initAdminPanel() {
+  const u = APP.currentUser || {name:'Admin', initials:'AD', color:'#d97706'};
+  renderSidebar('admin-sidebar', [
+    {icon:'📊', label:'Overview', tab:'overview'},
+    {icon:'👥', label:'Users',    tab:'users'},
+    {icon:'✅', label:'Approvals',tab:'approvals'},
+    {icon:'🎬', label:'Content',  tab:'content'},
+    {icon:'💰', label:'Revenue',  tab:'revenue'},
+  ], APP.adminTab, (tab)=>{ APP.adminTab=tab; renderAdminMain(); }, u, ()=>navigate('home'));
+  renderAdminMain();
+}
+
+function renderAdminMain() {
+  const el = document.getElementById('admin-main');
+  if (!el) return;
+  const tab = APP.adminTab;
+
+  if (tab==='overview') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Admin Dashboard</h2><p>Platform health and metrics at a glance</p></div>
+      ${PENDING_TUTORS.length>0?`<div class="alert alert-amber mb-24">⚠️ <strong>${PENDING_TUTORS.length}</strong> tutor application${PENDING_TUTORS.length>1?'s':''} awaiting approval. <span onclick="APP.adminTab='approvals';renderAdminMain()" style="cursor:pointer;text-decoration:underline;color:var(--amber);">Review now →</span></div>`:''}
+      <div class="grid-3 mb-32">
+        ${[
+          {icon:'💰',label:'Total Revenue',val:'৳1,42,800',color:'var(--teal-dim)',txt:'var(--teal)',change:'+18.3%'},
+          {icon:'🏦',label:'Commission (10%)',val:'৳14,280',color:'var(--green-dim)',txt:'var(--green)',change:'+18.3%'},
+          {icon:'👥',label:'Total Users',val:'28,481',color:'var(--indigo-dim)',txt:'var(--indigo)',change:'+12.1%'},
+          {icon:'📅',label:'Total Bookings',val:'1,842',color:'var(--amber-dim)',txt:'var(--amber)',change:'+24.7%'},
+          {icon:'⭐',label:'Active Subs',val:'2,140',color:'var(--teal-dim)',txt:'var(--teal)',change:'+8.6%'},
+          {icon:'🎬',label:'Video Views',val:'84,210',color:'var(--rose-dim)',txt:'var(--rose)',change:'+31.2%'},
+        ].map(s=>`
+          <div class="card stat-card">
+            <div class="stat-card-icon" style="background:${s.color};">${s.icon}</div>
+            <div class="stat-num" style="color:${s.txt};font-size:24px;">${s.val}</div>
+            <div class="stat-label">${s.label}</div>
+            <div class="stat-change stat-up">${s.change} this month</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (tab==='users') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>User Management <span class="badge badge-slate" style="font-size:13px;">${ADMIN_USERS.length}</span></h2><p>View and manage all registered users</p></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>User</th><th>Role</th><th>Status</th><th>Joined</th><th>Bookings</th><th>Actions</th>
+          </tr></thead>
+          <tbody>
+            ${ADMIN_USERS.map(u=>`
+            <tr>
+              <td><div style="font-weight:600;">${u.name}</div><div style="font-size:12px;color:var(--dim);">${u.email}</div></td>
+              <td><span class="badge ${u.role==='admin'?'badge-amber':u.role==='tutor'?'badge-indigo':'badge-teal'}">${u.role}</span></td>
+              <td><span class="badge ${u.active?'badge-green':'badge-rose'}">${u.active?'Active':'Inactive'}</span></td>
+              <td style="font-size:13px;">${u.joined}</td>
+              <td>${u.bookings}</td>
+              <td>${u.active&&u.role!=='admin'?`<button class="btn btn-danger btn-sm" onclick="toast('User deactivated','success')">Deactivate</button>`:'—'}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else if (tab==='approvals') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Tutor Approvals</h2><p>Review and approve tutor applications</p></div>
+      ${PENDING_TUTORS.length===0?`
+      <div class="empty-state">
+        <div class="empty-state-icon">🎉</div>
+        <h3>All caught up!</h3>
+        <p>No pending tutor approvals</p>
+      </div>`:`
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        ${PENDING_TUTORS.map(t=>`
+        <div class="card card-body flex-between" style="flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;margin-bottom:4px;">${t.name}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-slate">📚 ${t.subjects}</span>
+              <span class="badge badge-slate">📍 ${t.location}</span>
+              <span class="badge badge-slate">৳${t.rate}/hr</span>
+              <span class="badge badge-slate">${t.exp}yr exp</span>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-success" onclick="approveTutor('${t.id}')">✅ Approve</button>
+            <button class="btn btn-danger" onclick="rejectTutor('${t.id}')">❌ Reject</button>
+          </div>
+        </div>`).join('')}
+      </div>`}
+    </div>`;
+  } else if (tab==='content') {
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header">
+        <div class="flex-between"><div><h2>Content Management</h2><p>Upload and manage video lessons</p></div>
+        <button class="btn btn-primary" onclick="toast('Video upload: connect to S3/CDN in production 🚀','info')">+ Upload Video</button></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Type</th><th>Views</th><th>Likes</th><th>Action</th></tr></thead>
+          <tbody>
+            ${VIDEOS.map(v=>`
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px;">${v.emoji}</span><div><div style="font-weight:500;font-size:13px;">${v.title}</div><div style="font-size:12px;color:var(--dim);">${v.instructor}</div></div></div></td>
+              <td><span class="badge badge-teal">${v.category}</span></td>
+              <td><span class="badge ${v.premium?'badge-amber':'badge-green'}">${v.premium?'Premium':'Free'}</span></td>
+              <td style="font-weight:500;">${v.views.toLocaleString()}</td>
+              <td>${v.likes}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="toast('Video removed','success')">Delete</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else if (tab==='revenue') {
+    const chartData = [{l:'Jan',v:65},{l:'Feb',v:88},{l:'Mar',v:72},{l:'Apr',v:110},{l:'May',v:142},{l:'Jun',v:98}];
+    const maxV = Math.max(...chartData.map(d=>d.v));
+    el.innerHTML = `
+    <div class="dash-main-inner">
+      <div class="dash-header"><h2>Revenue Analytics</h2><p>Financial overview and commission tracking</p></div>
+      <div class="card card-body mb-24">
+        <h4 style="margin-bottom:20px;">Monthly Revenue (৳ thousands)</h4>
+        <div class="chart-bar-wrap">
+          ${chartData.map(d=>`
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+              <div class="chart-bar" style="width:100%;height:${(d.v/maxV)*140}px;position:relative;">
+                <div class="chart-bar-val">৳${d.v}K</div>
+              </div>
+              <div class="chart-bar-label">${d.l}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="grid-2 mb-24">
+        <div class="card card-body">
+          <h4 style="margin-bottom:16px;">Revenue Breakdown</h4>
+          ${[
+            {l:'Gross Revenue',v:'৳1,42,800',note:'All payments received',col:'var(--teal)'},
+            {l:'Platform Fee (10%)',v:'৳14,280',note:'TutorBD earnings',col:'var(--green)'},
+            {l:'Tutor Payouts (90%)',v:'৳1,28,520',note:'Net to tutors',col:'var(--amber)'},
+            {l:'Subscription Revenue',v:'৳63,721',note:'Monthly + Yearly plans',col:'var(--indigo)'},
+          ].map(r=>`
+            <div class="booking-summary-row" style="padding:12px 0;">
+              <div><div style="font-weight:500;font-size:14px;">${r.l}</div><div style="font-size:12px;color:var(--dim);">${r.note}</div></div>
+              <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:${r.col};">${r.v}</div>
+            </div>`).join('')}
+        </div>
+        <div class="card card-body">
+          <h4 style="margin-bottom:16px;">Platform Metrics</h4>
+          ${[
+            {l:'Registered Users',v:'28,481'},
+            {l:'Active Tutors',v:'382'},
+            {l:'Total Bookings',v:'1,842'},
+            {l:'Completion Rate',v:'87.3%'},
+            {l:'Active Subscriptions',v:'2,140'},
+            {l:'Avg Session Rating',v:'4.82 ★'},
+            {l:'Video Watch Hours',v:'48,921'},
+          ].map(m=>`
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;">
+              <span style="color:var(--muted);">${m.l}</span>
+              <span style="font-weight:700;">${m.v}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function approveTutor(id) {
+  const idx = PENDING_TUTORS.findIndex(t=>t.id===id);
+  if (idx>=0) PENDING_TUTORS.splice(idx,1);
+  toast('Tutor approved and notified! 🎉','success');
+  renderAdminMain();
+}
+
+function rejectTutor(id) {
+  const idx = PENDING_TUTORS.findIndex(t=>t.id===id);
+  if (idx>=0) PENDING_TUTORS.splice(idx,1);
+  toast('Tutor application rejected.','info');
+  renderAdminMain();
+}
+
+/* ════════════════════════════════════════
+   SHARED SIDEBAR RENDERER
+════════════════════════════════════════ */
+function renderSidebar(id, links, activeTab, onTab, user, onHome) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `
+    <div class="sidebar-profile">
+      <div class="sidebar-profile-avatar" style="background:${user.color||'#0d9488'};">${user.initials||'U'}</div>
+      <div style="min-width:0;">
+        <div class="sidebar-profile-name">${user.name.split(' ')[0]}</div>
+        <div class="sidebar-profile-role">${user.role||'user'}</div>
+      </div>
+    </div>
+    <div class="sidebar-section-label">Navigation</div>
+    ${links.map(l=>`
+      <button class="sidebar-link ${l.tab===activeTab?'active':''}" onclick="(${onTab.toString()})('${l.tab}')">
+        <span class="sidebar-link-icon">${l.icon}</span>${l.label}
+      </button>`).join('')}
+    <div class="sidebar-bottom">
+      <button class="sidebar-link" onclick="navigate('home')">
+        <span class="sidebar-link-icon">🏠</span>Back to Home
+      </button>
+      <button class="sidebar-link" onclick="doLogout()">
+        <span class="sidebar-link-icon">🚪</span>Logout
+      </button>
+    </div>`;
+}
+
+/* ════════════════════════════════════════
+   MODAL
+════════════════════════════════════════ */
+function showModal(title, body, footerBtns=[]) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-footer').innerHTML = footerBtns.map(b=>`
+    <button class="btn ${b.cls}" onclick="${b.action}()">${b.label}</button>`).join('');
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.add('hidden');
+}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+function toast(msg, type='info') {
+  const icons = {success:'✅', error:'❌', info:'ℹ️'};
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(()=>{
+    el.style.transition='.3s'; el.style.opacity='0'; el.style.transform='translateX(110%)';
+    setTimeout(()=>el.remove(),300);
+  },3200);
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+initHome();
+renderNavAuth();
+</script>
+</body>
+</html>
